@@ -210,7 +210,7 @@
 
   async function ensureVolumeLoaded(volId) {
     if (state.volumeCache.has(volId)) return state.volumeCache.get(volId);
-    const resp = await fetch(`./data/volumes/${volId}.json?v=20261215c`);
+    const resp = await fetch(`./data/volumes/${volId}.json?v=20261215d`);
     if (!resp.ok) throw new Error(`无法加载分册数据：${volId}`);
     const vdata = await resp.json();
     state.volumeCache.set(volId, vdata);
@@ -836,7 +836,15 @@
 
     (art.paragraphs || []).forEach((p, idx) => {
       const txt = typeof p === "string" ? p : p.text;
-      html += `<p>${renderTextHTML(txt, art.terms, showInlineTerms, true)}</p>`;
+      if (txt.includes("\n")) {
+        const linesHtml = txt
+          .split("\n")
+          .map((ln) => renderTextHTML(ln, art.terms, showInlineTerms, true))
+          .join("<br />");
+        html += `<p class="multiline-p">${linesHtml}</p>`;
+      } else {
+        html += `<p>${renderTextHTML(txt, art.terms, showInlineTerms, true)}</p>`;
+      }
       if (illMap.has(idx)) {
         for (const ill of illMap.get(idx)) {
           const src =
@@ -1354,7 +1362,7 @@
   }
 
   async function boot() {
-    const resp = await fetch("./data/catalog.json?v=20261215c");
+    const resp = await fetch("./data/catalog.json?v=20261215d");
     if (!resp.ok) throw new Error("未找到 data/catalog.json");
     state.catalog = await resp.json();
 
