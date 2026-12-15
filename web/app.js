@@ -210,7 +210,7 @@
 
   async function ensureVolumeLoaded(volId) {
     if (state.volumeCache.has(volId)) return state.volumeCache.get(volId);
-    const resp = await fetch(`./data/volumes/${volId}.json`);
+    const resp = await fetch(`./data/volumes/${volId}.json?v=20261215c`);
     if (!resp.ok) throw new Error(`无法加载分册数据：${volId}`);
     const vdata = await resp.json();
     state.volumeCache.set(volId, vdata);
@@ -1354,7 +1354,7 @@
   }
 
   async function boot() {
-    const resp = await fetch("./data/catalog.json?v=20261215b");
+    const resp = await fetch("./data/catalog.json?v=20261215c");
     if (!resp.ok) throw new Error("未找到 data/catalog.json");
     state.catalog = await resp.json();
 
