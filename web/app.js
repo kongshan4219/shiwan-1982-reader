@@ -574,17 +574,18 @@
     $("bookshelfStats").textContent = `全套 ${state.catalog.totalVolumes} 册 · 共 ${state.catalog.totalArticles} 篇 · 跨学科知识互联`;
 
     grid.innerHTML = state.catalog.volumes
-      .map((v) => {
+      .map((v, idx) => {
         const active = v.id === state.volumeId ? " active" : "";
         const readCount = countVolumeRead(v);
         const badgeText = readCount > 0 ? `已读 ${readCount}/${v.toc.length}` : `${v.toc.length} 篇`;
+        const num = v.volNum || idx + 1;
         return `
           <button class="volume-card${active}" data-vol="${v.id}">
             <div class="volume-card-top">
               <span class="volume-card-title">${escapeHtml(v.title)}</span>
               <span class="volume-badge ready">${badgeText}</span>
             </div>
-            <div class="volume-card-meta">${escapeHtml(v.category)} · 共 ${v.totalBookPages} 页</div>
+            <div class="volume-card-meta">第 ${num} 册 · ${escapeHtml(v.category)} · ${v.totalBookPages} 页</div>
           </button>
         `;
       })
@@ -1353,7 +1354,7 @@
   }
 
   async function boot() {
-    const resp = await fetch("./data/catalog.json");
+    const resp = await fetch("./data/catalog.json?v=20261215b");
     if (!resp.ok) throw new Error("未找到 data/catalog.json");
     state.catalog = await resp.json();
 
