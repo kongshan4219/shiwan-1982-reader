@@ -191,6 +191,7 @@ button, input {
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
@@ -219,6 +220,7 @@ button, input {
   border-radius: 7px;
   overflow: hidden;
   background: #ffffff;
+  flex-shrink: 0;
 }
 
 .tool-seg button {
