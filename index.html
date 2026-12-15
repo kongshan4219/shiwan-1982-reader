@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十万个为什么（1982年版·14册全集）· 现代化电子阅读器</title>
+  <meta name="description" content="基于1982年版14册《十万个为什么》完整电子化构建的现代化阅读器，支持全套14册跨学科篇目关联、现代科学进展对照、分层注记、可选汉语拼音与少儿伴读模式。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c23b2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5A2.5 2.5 0 0 1 4.5 3H11a2 2 0 0 1 2 2v15.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 16.5v-11Z'/%3E%3Cpath d='M22 5.5A2.5 2.5 0 0 0 19.5 3H13a2 2 0 0 0-2 2v15.5a1.5 1.5 0 0 1 1.5-1.5h7a2.5 2.5 0 0 0 2.5-2.5v-11Z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Toolbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="brandBtn" class="brand-btn" title="切换 14 册书架" aria-label="十万个为什么书架">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a2 2 0 0 1 2 2v15.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a2 2 0 0 0-2 2v15.5a1.5 1.5 0 0 1 1.5-1.5h7a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>
+          <line x1="5.5" y1="8" x2="8.8" y2="8"/>
+          <line x1="5.5" y1="11.5" x2="8.8" y2="11.5"/>
+          <line x1="15.2" y1="8" x2="18.5" y2="8"/>
+          <line x1="15.2" y1="11.5" x2="18.5" y2="11.5"/>
+        </svg>
+        <span class="brand-title">十万个为什么</span>
+      </button>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <button id="volumeBtn" class="volume-switcher-btn" aria-expanded="false" aria-controls="volumePopover">
+        <span id="currentVolumeLabel">动物（上）</span>
+        <svg class="volume-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+        </svg>
+      </button>
+
+      <button id="tocToggleBtn" class="toc-toggle-btn" aria-expanded="false" aria-controls="tocSidebar">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="5" x2="17" y2="5"/>
+          <line x1="3" y1="10" x2="17" y2="10"/>
+          <line x1="3" y1="15" x2="17" y2="15"/>
+        </svg>
+        <span>目录</span>
+      </button>
+    </div>
+
+    <div class="topbar-right" role="toolbar" aria-label="阅读工具栏">
+      <button id="pinyinBtn" class="tool-btn" aria-pressed="false" title="开启/关闭汉语拼音注音 (快捷键 P)">拼音</button>
+
+      <div class="tool-seg" role="group" aria-label="字体大小">
+        <button id="fontSmallerBtn" title="缩小字号">小</button>
+        <button id="fontLargerBtn" title="放大字号">大</button>
+      </div>
+
+      <button id="notesBtn" class="tool-btn active" title="切换注记显示模式：分层 / 导读 / 关闭">注记:分层</button>
+      <button id="kidsBtn" class="tool-btn" aria-pressed="false" title="开启/关闭少儿伴读版与互动小问答">少儿版</button>
+      <button id="printBtn" class="tool-btn" title="打印当前篇目">打印本篇</button>
+      <button id="shareBtn" class="tool-btn" title="生成篇目摘录卡片与分享链接">分享</button>
+    </div>
+  </header>
+
+  <!-- 14-Volume Bookshelf Switcher Popover -->
+  <div id="volumePopover" class="volume-popover" role="dialog" aria-label="选择分册">
+    <div class="volume-popover-head">
+      <h3>1982年版《十万个为什么》全套 14 册</h3>
+      <span id="bookshelfStats">少年儿童出版社 · 全套 14 册跨学科知识互联</span>
+    </div>
+    <div id="volumeGrid" class="volume-grid"></div>
+  </div>
+
+  <!-- Left Collapsible TOC Sidebar -->
+  <div id="sidebarScrim" class="sidebar-scrim"></div>
+  <aside id="tocSidebar" class="toc-sidebar" aria-label="目录导航">
+    <div class="toc-search-wrap">
+      <input id="tocSearchInput" class="toc-search-input" type="search" placeholder="搜索本册题目或全套 14 册" autocomplete="off" />
+      <div class="toc-search-scope">
+        <div class="toc-scope-tabs">
+          <button id="scopeVolumeBtn" class="toc-scope-tab active" data-scope="volume">本册 <span id="tocCountText">144 篇</span></button>
+          <button id="scopeAllBtn" class="toc-scope-tab" data-scope="all">全套 14 册</button>
+        </div>
+        <button id="scrollToCurrentBtn" class="toc-current-btn">当前篇目</button>
+      </div>
+    </div>
+    <nav id="tocList" class="toc-list" aria-label="篇目列表"></nav>
+  </aside>
+
+  <!-- Main Reading Area -->
+  <main class="reader-main" role="main">
+    <div id="returnBanner" class="return-banner">
+      <span id="returnBannerText"></span>
+      <button id="returnPrevBtn">← 返回上一篇</button>
+    </div>
+
+    <article class="reader-sheet">
+      <div class="sheet-header">
+        <div class="sheet-header-left">
+          <span id="sheetCrumb" class="sheet-article-crumb">加载中…</span>
+          <button id="scanCompareBtn" class="scan-btn" style="display:none;" title="查看 1982 年原书扫描页">原书扫描对照</button>
+        </div>
+        <div class="pager" aria-label="翻页导航">
+          <button id="prevPageBtn" class="pager-btn">上一页</button>
+          <input id="pageInput" class="pager-input" type="text" inputmode="numeric" value="42" aria-label="当前页码" />
+          <span class="pager-total">/ <span id="totalPagesLabel">248</span></span>
+          <button id="nextPageBtn" class="pager-btn">下一页</button>
+        </div>
+      </div>
+
+      <div id="articleContainer"></div>
+      <div id="footerNav" class="article-footer-nav"></div>
+    </article>
+  </main>
+
+  <!-- Inline Term Explanation Popover -->
+  <div id="termPopover" class="term-popover" role="tooltip">
+    <div id="termPopoverTitle" class="term-popover-title"></div>
+    <div id="termPopoverDesc"></div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="分享本篇">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>分享本篇知识卡片</h3>
+        <button class="modal-close" data-close="shareModal" aria-label="关闭">&times;</button>
+      </div>
+      <div id="shareCardPreview" class="share-card-preview"></div>
+      <div class="share-actions">
+        <button id="copyShareTextBtn" class="primary-action-btn">复制知识摘录</button>
+        <button id="copyShareLinkBtn" class="tool-btn">复制本篇链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Original 1982 Scan Comparison Modal (when FastAPI backend is active) -->
+  <div id="scanModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="1982 原书扫描页对照">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="scanModalTitle">1982 年原书扫描页对照</h3>
+        <button class="modal-close" data-close="scanModal" aria-label="关闭">&times;</button>
+      </div>
+      <div id="scanModalBody" style="text-align:center;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./web/pinyin_engine.js"></script>
+  <script src="./web/app.js"></script>
+</body>
+</html>
