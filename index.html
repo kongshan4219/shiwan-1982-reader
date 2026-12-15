@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>十万个为什么（1982年版·14册全集）· 现代化电子阅读器</title>
-  <meta name="description" content="基于1982年版14册《十万个为什么》完整电子化构建的现代化阅读器，支持全套14册跨学科篇目关联、现代科学进展对照、分层注记、可选汉语拼音与少儿伴读模式。" />
+  <meta name="description" content="基于1982年版14册《十万个为什么》完整电子化构建的现代化阅读器，支持全套14册书架浏览、自动保存阅读进度、跨学科篇目关联、现代科学进展对照、分层注记、可选汉语拼音与少儿伴读模式。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c23b2b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5A2.5 2.5 0 0 1 4.5 3H11a2 2 0 0 1 2 2v15.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 16.5v-11Z'/%3E%3Cpath d='M22 5.5A2.5 2.5 0 0 0 19.5 3H13a2 2 0 0 0-2 2v15.5a1.5 1.5 0 0 1 1.5-1.5h7a2.5 2.5 0 0 0 2.5-2.5v-11Z'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./web/styles.css" />
 </head>
-<body>
+<body class="view-home">
   <!-- Sticky Top Toolbar -->
   <header class="topbar" role="banner">
     <div class="topbar-left">
-      <button id="brandBtn" class="brand-btn" title="切换 14 册书架" aria-label="十万个为什么书架">
+      <button id="brandBtn" class="brand-btn" title="返回 14 册书架首页" aria-label="返回首页">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a2 2 0 0 1 2 2v15.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 1 2 16.5v-11Z"/>
           <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a2 2 0 0 0-2 2v15.5a1.5 1.5 0 0 1 1.5-1.5h7a2.5 2.5 0 0 0 2.5-2.5v-11Z"/>
@@ -24,16 +24,16 @@
         <span class="brand-title">十万个为什么</span>
       </button>
 
-      <span class="topbar-divider" aria-hidden="true"></span>
+      <span class="topbar-divider reader-only" aria-hidden="true"></span>
 
-      <button id="volumeBtn" class="volume-switcher-btn" aria-expanded="false" aria-controls="volumePopover">
+      <button id="volumeBtn" class="volume-switcher-btn reader-only" aria-expanded="false" aria-controls="volumePopover">
         <span id="currentVolumeLabel">动物（上）</span>
         <svg class="volume-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
           <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
         </svg>
       </button>
 
-      <button id="tocToggleBtn" class="toc-toggle-btn" aria-expanded="false" aria-controls="tocSidebar">
+      <button id="tocToggleBtn" class="toc-toggle-btn reader-only" aria-expanded="false" aria-controls="tocSidebar">
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="5" x2="17" y2="5"/>
           <line x1="3" y1="10" x2="17" y2="10"/>
@@ -41,9 +41,12 @@
         </svg>
         <span>目录</span>
       </button>
+
+      <span class="home-only home-topbar-sub">1982年版 · 少年儿童出版社 · 全套 14 册</span>
     </div>
 
-    <div class="topbar-right" role="toolbar" aria-label="阅读工具栏">
+    <div class="topbar-right reader-only" role="toolbar" aria-label="阅读工具栏">
+      <button id="homeNavBtn" class="tool-btn" title="返回 14 册书架首页">首页</button>
       <button id="pinyinBtn" class="tool-btn" aria-pressed="false" title="开启/关闭汉语拼音注音 (快捷键 P)">拼音</button>
 
       <div class="tool-seg" role="group" aria-label="字体大小">
@@ -56,9 +59,14 @@
       <button id="printBtn" class="tool-btn" title="打印当前篇目">打印本篇</button>
       <button id="shareBtn" class="tool-btn" title="生成篇目摘录卡片与分享链接">分享</button>
     </div>
+
+    <div class="topbar-right home-only">
+      <button id="homeContinueTopBtn" class="tool-btn active" style="display:none;">继续阅读</button>
+      <button id="prefaceBtn" class="tool-btn">编者的话</button>
+    </div>
   </header>
 
-  <!-- 14-Volume Bookshelf Switcher Popover -->
+  <!-- 14-Volume Bookshelf Switcher Popover (Reader Mode) -->
   <div id="volumePopover" class="volume-popover" role="dialog" aria-label="选择分册">
     <div class="volume-popover-head">
       <h3>1982年版《十万个为什么》全套 14 册</h3>
@@ -67,7 +75,7 @@
     <div id="volumeGrid" class="volume-grid"></div>
   </div>
 
-  <!-- Left Collapsible TOC Sidebar -->
+  <!-- Left Collapsible TOC Sidebar (Reader Mode) -->
   <div id="sidebarScrim" class="sidebar-scrim"></div>
   <aside id="tocSidebar" class="toc-sidebar" aria-label="目录导航">
     <div class="toc-search-wrap">
@@ -83,8 +91,52 @@
     <nav id="tocList" class="toc-list" aria-label="篇目列表"></nav>
   </aside>
 
-  <!-- Main Reading Area -->
-  <main class="reader-main" role="main">
+  <!-- ==================== HOME VIEW (14册书架首页) ==================== -->
+  <main id="homeView" class="home-main home-only" role="main">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <div class="home-eyebrow">少年儿童出版社 · 1982年版典藏重排</div>
+        <h1 class="home-title">十万个为什么</h1>
+        <p class="home-desc">
+          完整收录 1982 年版全套 <strong>14 册、1,905 篇</strong>经典科普问答与 <strong>3,100+ 幅</strong>原书黑白线描插图，支持跨学科延伸阅读、1982→2026 科学进展对照、实时汉语拼音伴读与自动阅读进度记忆。
+        </p>
+        <div class="home-search-box">
+          <svg class="home-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="homeSearchInput" class="home-search-input" type="search" placeholder="搜索全套 14 册 1,905 篇目或概念（例如：黑洞、螃蟹、光合作用、相对论…）" autocomplete="off" />
+          <button id="homeSearchClear" class="home-search-clear" style="display:none;" aria-label="清空搜索">&times;</button>
+        </div>
+      </div>
+
+      <!-- Continue Reading Card (auto-shown when user has reading progress) -->
+      <div id="continueCard" class="continue-card" style="display:none;"></div>
+    </section>
+
+    <!-- Live Search Results on Home Page -->
+    <section id="homeSearchResults" class="home-search-results" style="display:none;"></section>
+
+    <!-- 14-Volume Visual Bookshelf -->
+    <section id="homeShelfSection" class="home-shelf-section">
+      <div class="home-section-head">
+        <h2>全套 14 册书架</h2>
+        <span id="homeProgressSummary" class="home-section-meta">按 1980/1982 原版学科顺序排列</span>
+      </div>
+      <div id="homeBookshelf" class="bookshelf-grid"></div>
+    </section>
+
+    <!-- Recent Reading History Strip -->
+    <section id="recentSection" class="home-recent-section" style="display:none;">
+      <div class="home-section-head">
+        <h2>最近阅读</h2>
+        <button id="clearHistoryBtn" class="text-link-btn">清除进度</button>
+      </div>
+      <div id="recentList" class="recent-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== READER VIEW (文章阅读页) ==================== -->
+  <main id="readerView" class="reader-main reader-only" role="main">
     <div id="returnBanner" class="return-banner">
       <span id="returnBannerText"></span>
       <button id="returnPrevBtn">← 返回上一篇</button>
@@ -98,7 +150,7 @@
         </div>
         <div class="pager" aria-label="翻页导航">
           <button id="prevPageBtn" class="pager-btn">上一页</button>
-          <input id="pageInput" class="pager-input" type="text" inputmode="numeric" value="42" aria-label="当前页码" />
+          <input id="pageInput" class="pager-input" type="text" inputmode="numeric" value="1" aria-label="当前页码" />
           <span class="pager-total">/ <span id="totalPagesLabel">248</span></span>
           <button id="nextPageBtn" class="pager-btn">下一页</button>
         </div>
@@ -126,6 +178,26 @@
       <div class="share-actions">
         <button id="copyShareTextBtn" class="primary-action-btn">复制知识摘录</button>
         <button id="copyShareLinkBtn" class="tool-btn">复制本篇链接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1980 Original Preface Modal (编者的话) -->
+  <div id="prefaceModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="编者的话">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3>编者的话（一九八〇年一月 · 少年儿童出版社）</h3>
+        <button class="modal-close" data-close="prefaceModal" aria-label="关闭">&times;</button>
+      </div>
+      <div class="preface-body">
+        <p>自然界里千变万化的事物，吸引着每一个好奇、爱问的少年儿童。在他们的脑海里，有着许许多多的“为什么”，多么希望能够及时得到解答啊！</p>
+        <p>为了满足广大少年儿童的需要，帮助他们逐步认识自然界的客观规律，插上幻想的翅膀，去探索大自然的奥秘，为人类造福，我社从一九六一年四月起，编辑出版了《十万个为什么》，共八册。出版后受到广大读者的欢迎，并被翻译成维吾尔文、哈萨克文、蒙文、朝鲜文等兄弟民族文字出版。同时，我们收到了全国各地和国外侨胞寄来的几千封信件，有些写的是热情洋溢的读后感；有些指出书中的不足之处，并提出更多的“为什么”，要求我们增加内容，继续出版。</p>
+        <p>一九六四年，我们根据读者的要求，对这套书作了修订，于一九六五年出版第二版，把原来的八册扩充为十四册。</p>
+        <p>在十年动乱期间，《十万个为什么》这套少年儿童读物被改为工农兵读物出版，并增订到二十一册。</p>
+        <p>粉碎“四人帮”以后，少年儿童读物又获得了新生。许多读者纷纷来信，要求把《十万个为什么》这套书恢复少年儿童读物特点，重新出版。由于现代科学技术的飞跃发展，这次修订除了对原有内容作补充修改以外，还增加了不少新题目。今后我们将不断增加新内容，陆续编辑新的分册，为此，特将这套书改为按数学、物理、化学、天文、气象、地学、动物、植物、医学等学科分类编号出版。</p>
+        <p>这套书的修订编辑出版工作，得到了我国广大教师、科技工作者和有关科学研究部门、高等院校的热情支持和帮助。第二版曾得到我国许多著名科学家的支持，并分别对各个分册进行审订。我们特在此表示感谢。</p>
+        <p>由于我们水平有限，工作中存在着不少缺点和错误，热诚地希望读者提出批评和建议，并请把你们迫切需要了解的“为什么”寄到编辑部来，以便我们改进工作，努力提高书籍质量，陆续出版新的分册。</p>
+        <p class="preface-sig">编　者<br/>一九八〇年一月</p>
       </div>
     </div>
   </div>
